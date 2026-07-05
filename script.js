@@ -1,18 +1,38 @@
 // ---------- Mobile nav toggle ----------
 const toggle = document.querySelector('.nav-toggle');
-const navItems = document.querySelector('.nav-items');
+const navLinks = document.querySelector('.nav-links');
 
 toggle.addEventListener('click', () => {
-  const isOpen = navItems.classList.toggle('open');
+  const isOpen = navLinks.classList.toggle('open');
   toggle.setAttribute('aria-expanded', isOpen);
 });
 
-navItems.querySelectorAll('a').forEach(link => {
+navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
-    navItems.classList.remove('open');
+    navLinks.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
   });
 });
+
+// ---------- Active link on scroll ----------
+const links = document.querySelectorAll('.nav-links a[href^="#"]');
+const sections = document.querySelectorAll('section[id]');
+
+function setActiveLink() {
+  let current = sections[0].id;
+  const scrollPos = window.scrollY + 120;
+
+  sections.forEach(section => {
+    if (section.offsetTop <= scrollPos) current = section.id;
+  });
+
+  links.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+  });
+}
+
+window.addEventListener('scroll', setActiveLink);
+setActiveLink();
 
 // ---------- Scroll-reveal for sections ----------
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

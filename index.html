@@ -8,7 +8,7 @@
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="my-style.css" />
   <title>Swathi Kumari | Java Full Stack Developer</title>
 </head>
@@ -16,103 +16,91 @@
 <body>
 
   <!-- Nav -->
-  <nav class="pill-nav">
-    <a href="#home" class="brand">Swathi<span>.</span></a>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#home" class="logo">Swathi Kumari</a>
 
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
 
-    <div class="nav-items">
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#education" class="nav-link">Education</a>
-      <a href="#contact" class="nav-cta">Contact</a>
-    </div>
-  </nav>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+      </div>
+    </nav>
+  </header>
 
   <!-- Hero -->
   <section class="hero" id="home">
-    <div class="hero-inner">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">👋 Hello, I'm</p>
-        <h1>Swathi Kumari</h1>
-        <p class="hero-role">MCA Graduate&nbsp;·&nbsp;Java Full Stack Developer</p>
-        <p class="hero-sub">I build reliable backend logic and clean, responsive interfaces — currently
-          sharpening my craft as a Java Full Stack trainee.</p>
+        <p class="eyebrow">MCA Graduate · Java Full Stack Developer</p>
+        <h1>Hi, I'm Swathi<br>Kumari<span class="dot">.</span></h1>
+        <p class="hero-sub">I build reliable backend systems and clean, responsive web interfaces.
+          Currently training as a <strong>Java Full Stack Developer</strong>, with hands-on experience
+          across full-stack development, cloud, and machine learning.</p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="resume.pdf" download>Download Resume</a>
           <a class="btn btn-outline" href="#contact">Get in Touch</a>
         </div>
 
-        <div class="hero-social">
-          <a href="mailto:swathikumari755@gmail.com" aria-label="Email">✉️</a>
-          <a href="https://linkedin.com/in/swathi-kumari-7485a32ba" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-          <a href="https://github.com/your-username" target="_blank" rel="noopener" aria-label="GitHub">gh</a>
+        <div class="hero-links">
+          <a href="mailto:swathikumari755@gmail.com">Email</a>
+          <span class="divider">/</span>
+          <a href="https://linkedin.com/in/swathi-kumari-7485a32ba" target="_blank" rel="noopener">LinkedIn</a>
+          <span class="divider">/</span>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
 
-      <div class="hero-photo">
-        <div class="blob"></div>
-        <img src="profile.jpeg" alt="Swathi Kumari" id="profile-img"
-          onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';" />
-        <div class="avatar-fallback" id="avatar-fallback">SK</div>
-      </div>
-    </div>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Java</span><span class="dot">•</span>
-        <span>SQL</span><span class="dot">•</span>
-        <span>HTML</span><span class="dot">•</span>
-        <span>CSS</span><span class="dot">•</span>
-        <span>JavaScript</span><span class="dot">•</span>
-        <span>Machine Learning</span><span class="dot">•</span>
-        <span>Java</span><span class="dot">•</span>
-        <span>SQL</span><span class="dot">•</span>
-        <span>HTML</span><span class="dot">•</span>
-        <span>CSS</span><span class="dot">•</span>
-        <span>JavaScript</span><span class="dot">•</span>
-        <span>Machine Learning</span><span class="dot">•</span>
+      <div class="hero-photo-wrap">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <div class="hero-photo">
+          <img src="profile.jpg" alt="Swathi Kumari" id="profile-img"
+            onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';" />
+          <div class="avatar-fallback" id="avatar-fallback">SK</div>
+        </div>
+        <div class="floating-badge">🎓 MCA '26</div>
       </div>
     </div>
   </section>
 
   <!-- About -->
   <section class="section" id="about">
+    <p class="section-eyebrow">01 — Get to know me</p>
+    <h2 class="section-title">About</h2>
+
     <div class="about-grid">
-      <div class="quote-card">
-        <p>“I like learning by building — every project is a chance to get comfortable with real tools,
-          not just theory.”</p>
-      </div>
+      <p class="about-text">I'm an MCA graduate who enjoys turning problems into working software — from
+        backend logic in Java to interfaces built with HTML, CSS and JavaScript. Alongside my coursework,
+        I've completed internships across insurance technology, cloud computing, and machine learning, and
+        built independent projects spanning computer vision, full-stack systems, and predictive modeling.
+        My goal is to grow into a well-rounded Java Full Stack Developer, strong on both the server and the
+        interface.</p>
 
-      <div class="about-content">
-        <span class="eyebrow">About Me</span>
-        <h2>A bit about my journey</h2>
-        <p>I'm an MCA graduate who enjoys turning problems into working software — from backend logic in
-          Java to interfaces built with HTML, CSS and JavaScript. I'm currently focused on becoming a
-          well-rounded Java Full Stack Developer, strong on both the server and the screen.</p>
-
-        <div class="quick-facts">
-          <div class="fact">
-            <strong>MCA</strong>
-            <span>AJIET, VTU</span>
-          </div>
-          <div class="fact">
-            <strong>8.53</strong>
-            <span>CGPA</span>
-          </div>
-          <div class="fact">
-            <strong>4</strong>
-            <span>Internships</span>
-          </div>
-          <div class="fact">
-            <strong>3</strong>
-            <span>Projects</span>
-          </div>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-value">8.53</span>
+          <span class="stat-label">MCA CGPA</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">4</span>
+          <span class="stat-label">Internships</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2</span>
+          <span class="stat-label">Certifications</span>
         </div>
       </div>
     </div>
@@ -120,136 +108,127 @@
 
   <!-- Skills -->
   <section class="section alt" id="skills">
-    <div class="section-heading center">
-      <span class="eyebrow">Skills</span>
-      <h2>Tech I work with</h2>
-    </div>
+    <p class="section-eyebrow">02 — What I work with</p>
+    <h2 class="section-title">Skills</h2>
 
-    <div class="skills-grid">
-      <div class="skill-chip">
-        <span class="skill-icon" style="background:#EDE9FE;color:#4A47E0">☕</span>
-        <p>Java</p>
+    <div class="skills-block">
+      <div class="skill-group c-blue">
+        <h3>Languages &amp; Core</h3>
+        <div class="pill-row">
+          <span class="pill">Java</span>
+          <span class="pill">SQL</span>
+          <span class="pill">JavaScript</span>
+        </div>
       </div>
-      <div class="skill-chip">
-        <span class="skill-icon" style="background:#E0F2FE;color:#0284C7">🗄️</span>
-        <p>SQL</p>
+
+      <div class="skill-group c-coral">
+        <h3>Web Development</h3>
+        <div class="pill-row">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">Full-Stack Development</span>
+        </div>
       </div>
-      <div class="skill-chip">
-        <span class="skill-icon" style="background:#FFE4DE;color:#FF6B4A">🌐</span>
-        <p>HTML</p>
+
+      <div class="skill-group c-green">
+        <h3>Data &amp; Machine Learning</h3>
+        <div class="pill-row">
+          <span class="pill">OpenCV</span>
+          <span class="pill">Decision Trees</span>
+          <span class="pill">Random Forest</span>
+        </div>
       </div>
-      <div class="skill-chip">
-        <span class="skill-icon" style="background:#DCFCE7;color:#16A34A">🎨</span>
-        <p>CSS</p>
-      </div>
-      <div class="skill-chip">
-        <span class="skill-icon" style="background:#FEF9C3;color:#CA8A04">⚡</span>
-        <p>JavaScript</p>
-      </div>
-      <div class="skill-chip">
-        <span class="skill-icon" style="background:#F1E4FF;color:#9333EA">🤖</span>
-        <p>Machine Learning</p>
+
+      <div class="skill-group c-purple">
+        <h3>Cloud &amp; Tools</h3>
+        <div class="pill-row">
+          <span class="pill">AWS</span>
+          <span class="pill">Git</span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Projects -->
   <section class="section" id="projects">
-    <div class="section-heading">
-      <span class="eyebrow">Projects</span>
-      <h2>Things I've built</h2>
-    </div>
+    <p class="section-eyebrow">03 — Things I've built</p>
+    <h2 class="section-title">Projects</h2>
 
     <div class="project-grid">
-      <div class="project-card">
-        <div class="project-top" style="background:linear-gradient(135deg,#4A47E0,#7C79F0)"></div>
-        <div class="project-body">
-          <h3>WaveX — Gesture Interaction System</h3>
-          <p>A contactless computer interaction tool that recognizes hand gestures in real time to
-            control the system.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">ML</span>
-          </div>
-          <p class="project-stat">95% gesture recognition accuracy</p>
+      <article class="project-card">
+        <div class="project-accent c-blue-bg"></div>
+        <h3>WaveX — AI-Powered Gesture Interaction System</h3>
+        <p>A contactless computer interaction tool that recognizes hand gestures in real time,
+          achieving 95% gesture recognition accuracy.</p>
+        <div class="pill-row small">
+          <span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">Machine Learning</span>
         </div>
-      </div>
+      </article>
 
-      <div class="project-card">
-        <div class="project-top" style="background:linear-gradient(135deg,#FF6B4A,#FFA084)"></div>
-        <div class="project-body">
-          <h3>EvoTrack — Product Lifecycle Management</h3>
-          <p>A full-stack inventory system for tracking products across their lifecycle, from entry to
-            expiry.</p>
-          <div class="project-tags">
-            <span class="tag">Full-Stack</span><span class="tag">SQL</span><span class="tag">Java</span>
-          </div>
-          <p class="project-stat">30% fewer product tracking errors</p>
+      <article class="project-card">
+        <div class="project-accent c-coral-bg"></div>
+        <h3>EvoTrack — Product Lifecycle Management</h3>
+        <p>A full-stack inventory system that reduced product tracking errors by 30% and streamlined
+          lifecycle monitoring.</p>
+        <div class="pill-row small">
+          <span class="pill">Java</span><span class="pill">SQL</span><span class="pill">Full-Stack</span>
         </div>
-      </div>
+      </article>
 
-      <div class="project-card">
-        <div class="project-top" style="background:linear-gradient(135deg,#16A34A,#5EEAD4)"></div>
-        <div class="project-body">
-          <h3>Academic Aid System</h3>
-          <p>A recommendation engine that flags struggling students early, using Decision Tree and Random
-            Forest models.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span><span class="tag">Decision Tree</span><span class="tag">Random Forest</span>
-          </div>
-          <p class="project-stat">18% higher accuracy over baseline</p>
+      <article class="project-card">
+        <div class="project-accent c-green-bg"></div>
+        <h3>Academic Aid System for Struggling Students</h3>
+        <p>A recommendation engine built with Decision Tree and Random Forest models, improving prediction
+          accuracy by 18% over baseline.</p>
+        <div class="pill-row small">
+          <span class="pill">Python</span><span class="pill">Decision Tree</span><span class="pill">Random Forest</span>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
   <!-- Experience -->
   <section class="section alt" id="experience">
-    <div class="section-heading">
-      <span class="eyebrow">Experience</span>
-      <h2>Where I've worked</h2>
-    </div>
+    <p class="section-eyebrow">04 — Where I've worked</p>
+    <h2 class="section-title">Experience</h2>
 
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <p class="timeline-date">Ongoing</p>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-date">Ongoing</div>
+        <div class="exp-body">
           <h3>Java Full Stack Trainee</h3>
-          <p class="timeline-org">JSpiders, Bengaluru</p>
-          <p class="timeline-desc">Undergoing hands-on training in Java Full Stack technologies and
-            software development concepts.</p>
+          <p class="exp-org">JSpiders, Bengaluru</p>
+          <p class="exp-desc">Undergoing hands-on training in Java Full Stack technologies and software
+            development concepts.</p>
         </div>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <p class="timeline-date">2026</p>
+      <div class="exp-item">
+        <div class="exp-date">2026</div>
+        <div class="exp-body">
           <h3>Insurance Comparison, Recommendation &amp; Claim Assistant Intern</h3>
-          <p class="timeline-org">Infosys</p>
-          <p class="timeline-desc">Contributed to an insurance solution covering policy comparison,
-            recommendations, and claim assistance.</p>
+          <p class="exp-org">Infosys</p>
+          <p class="exp-desc">Contributed to the development of an insurance solution for policy
+            comparison, recommendations, and claim assistance.</p>
         </div>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <p class="timeline-date">Jan – Mar 2026</p>
+      <div class="exp-item">
+        <div class="exp-date">Jan – Mar 2026</div>
+        <div class="exp-body">
           <h3>AWS Cloud Intern</h3>
-          <p class="timeline-org">Virtual Internship</p>
-          <p class="timeline-desc">Applied cloud computing concepts and AWS services through hands-on,
+          <p class="exp-org">Virtual Internship</p>
+          <p class="exp-desc">Applied cloud computing concepts and AWS services through hands-on,
             project-based learning.</p>
         </div>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <p class="timeline-date">Mar 2024</p>
+      <div class="exp-item">
+        <div class="exp-date">Mar 2024</div>
+        <div class="exp-body">
           <h3>Machine Learning Intern</h3>
-          <p class="timeline-org">Encode Data Tech, Mangalore</p>
-          <p class="timeline-desc">Developed predictive models and gained practical experience in machine
+          <p class="exp-org">Encode Data Tech, Mangalore</p>
+          <p class="exp-desc">Developed predictive models and gained practical experience in machine
             learning techniques.</p>
         </div>
       </div>
@@ -258,24 +237,26 @@
 
   <!-- Education -->
   <section class="section" id="education">
-    <div class="section-heading">
-      <span class="eyebrow">Education</span>
-      <h2>Academic background</h2>
-    </div>
+    <p class="section-eyebrow">05 — Academic background</p>
+    <h2 class="section-title">Education</h2>
 
-    <div class="edu-grid">
-      <div class="edu-card">
-        <h3>Master of Computer Applications (MCA)</h3>
-        <p class="edu-org">AJ Institute of Engineering &amp; Technology, VTU</p>
+    <div class="edu-list">
+      <div class="edu-item c-blue-border">
+        <div class="edu-main">
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p class="edu-org">AJ Institute of Engineering &amp; Technology, VTU</p>
+        </div>
         <div class="edu-meta">
           <span>2024 – 2026</span>
           <span class="edu-cgpa">CGPA 8.53</span>
         </div>
       </div>
 
-      <div class="edu-card">
-        <h3>Bachelor of Computer Applications (BCA)</h3>
-        <p class="edu-org">Besant Women's College, Mangalore University</p>
+      <div class="edu-item c-coral-border">
+        <div class="edu-main">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p class="edu-org">Besant Women's College, Mangalore University</p>
+        </div>
         <div class="edu-meta">
           <span>2021 – 2024</span>
           <span class="edu-cgpa">CGPA 8.65</span>
@@ -283,16 +264,17 @@
       </div>
     </div>
 
-    <div class="edu-extra">
-      <div class="edu-extra-col">
-        <h4>Certifications</h4>
+    <div class="extra-grid">
+      <div class="extra-col">
+        <h3>Certifications</h3>
         <ul>
           <li>Machine Learning — IIT Madras (NPTEL)</li>
           <li>Python for Data Science — Infosys Springboard</li>
         </ul>
       </div>
-      <div class="edu-extra-col">
-        <h4>Leadership &amp; Activities</h4>
+
+      <div class="extra-col">
+        <h3>Leadership &amp; Activities</h3>
         <ul>
           <li>Class Representative, MCA (2025)</li>
           <li>Joint Secretary, MCA Department (2024–25)</li>
@@ -306,25 +288,27 @@
 
   <!-- Contact -->
   <section class="section alt" id="contact">
-    <div class="contact-card">
-      <span class="eyebrow">Contact</span>
-      <h2>Let's build something great</h2>
-      <p>I'm actively looking for opportunities as a Java Full Stack Developer. Feel free to reach out.</p>
+    <div class="contact-box">
+      <p class="section-eyebrow center">06 — Reach out</p>
+      <h2 class="section-title">Let's Connect</h2>
+      <p>I'm actively looking for opportunities as a Java Full Stack Developer. Feel free to reach out —
+        I'd love to hear from you.</p>
 
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:swathikumari755@gmail.com">✉️ swathikumari755@gmail.com</a>
-        <a class="btn btn-outline" href="tel:+919353174809">📱 +91 93531 74809</a>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:swathikumari755@gmail.com">Email Me</a>
+        <a class="btn btn-outline" href="tel:+919353174809">Call Me</a>
       </div>
 
-      <div class="contact-social">
+      <div class="hero-links">
         <a href="https://linkedin.com/in/swathi-kumari-7485a32ba" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="divider">/</span>
         <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Swathi Kumari — Java Full Stack Developer</p>
+    <p>© 2026 Swathi Kumari. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>
