@@ -1,3 +1,34 @@
+// ---------- Scroll progress bar ----------
+const progressBar = document.getElementById('progress-bar');
+
+function updateProgressBar() {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+  progressBar.style.width = `${pct}%`;
+}
+
+window.addEventListener('scroll', updateProgressBar);
+updateProgressBar();
+
+// ---------- Copy to clipboard ----------
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.getAttribute('data-copy');
+    const originalLabel = btn.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+    } catch {
+      btn.textContent = 'Copy failed';
+    }
+    setTimeout(() => {
+      btn.textContent = originalLabel;
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+});
+
 // ---------- Mobile nav toggle ----------
 const toggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');

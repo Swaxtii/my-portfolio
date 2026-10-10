@@ -42,6 +42,18 @@ img {
   display: block;
 }
 
+/* ---------- PROGRESS BAR ---------- */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 200;
+  transition: width .1s linear;
+}
+
 /* ---------- HEADER / NAV ---------- */
 .site-header {
   position: sticky;
@@ -71,7 +83,7 @@ img {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
 }
 
 .nav-links a {
@@ -88,6 +100,21 @@ img {
 .nav-links a.active {
   color: var(--text);
   border-bottom-color: var(--accent);
+}
+
+.nav-github {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-github:hover,
+.nav-github:focus-visible {
+  border-bottom-color: transparent !important;
+}
+
+.nav-github svg {
+  flex-shrink: 0;
 }
 
 .nav-btn {
@@ -190,6 +217,34 @@ img {
   margin-bottom: 24px;
 }
 
+.hero-actions.center,
+.hero-links.center {
+  justify-content: center;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.hero-links a {
+  transition: color .2s;
+}
+
+.hero-links a:hover,
+.hero-links a:focus-visible {
+  color: var(--accent);
+}
+
+.divider {
+  color: var(--border);
+}
+
 .hero-photo-wrap {
   position: relative;
   width: 300px;
@@ -256,12 +311,14 @@ img {
   z-index: 2;
 }
 
+/* ---------- BUTTONS ---------- */
 .btn {
   display: inline-block;
   padding: 13px 26px;
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.95rem;
+  font-family: inherit;
   transition: transform .15s, box-shadow .15s, background .15s;
 }
 
@@ -289,25 +346,13 @@ img {
   transform: translateY(-2px);
 }
 
-.hero-links {
-  display: flex;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 500;
+.copy-btn {
+  cursor: pointer;
 }
 
-.hero-links a {
-  transition: color .2s;
-}
-
-.hero-links a:hover,
-.hero-links a:focus-visible {
-  color: var(--accent);
-}
-
-.divider {
-  color: var(--border);
+.copy-btn.copied {
+  border-color: #16a34a;
+  color: #16a34a;
 }
 
 /* ---------- SECTIONS ---------- */
@@ -419,9 +464,8 @@ img {
 }
 
 .skill-group h3 {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--muted);
   margin-bottom: 14px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -443,8 +487,12 @@ img {
   border-radius: 8px;
 }
 
+.pill-row.small {
+  gap: 6px;
+}
+
 .pill-row.small .pill {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   padding: 5px 12px;
   background: var(--accent-soft);
   border: none;
@@ -463,6 +511,8 @@ img {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 28px;
+  display: flex;
+  flex-direction: column;
   transition: box-shadow .2s, transform .2s;
 }
 
@@ -472,16 +522,20 @@ img {
 }
 
 .project-card h3 {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   margin-bottom: 12px;
   line-height: 1.4;
 }
 
 .project-card p {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   margin-bottom: 18px;
+}
+
+.project-card .pill-row {
+  margin-top: auto;
 }
 
 /* ---------- EXPERIENCE ---------- */
@@ -612,6 +666,22 @@ img {
   background: var(--accent);
 }
 
+.badge-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badge-item {
+  background: var(--accent-soft);
+  color: #1e2a4a;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
 /* ---------- CONTACT ---------- */
 .contact-box {
   max-width: 600px;
@@ -655,6 +725,12 @@ button:focus-visible {
 }
 
 /* ---------- RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+  .nav-links {
+    gap: 18px;
+  }
+}
+
 @media (max-width: 900px) {
   .project-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -715,7 +791,7 @@ button:focus-visible {
   }
 
   .hero h1 {
-    font-size: 2.1rem;
+    font-size: 2.3rem;
   }
 
   .project-grid {
@@ -746,5 +822,40 @@ button:focus-visible {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- PRINT ---------- */
+@media print {
+  .site-header,
+  #progress-bar,
+  .hero-glow,
+  .hero-blob,
+  .floating-badge,
+  .hero-actions,
+  .copy-btn,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+  }
+
+  .section.alt {
+    background: #fff !important;
+  }
+
+  .section {
+    padding: 20px 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .hero {
+    padding: 20px 0 !important;
+  }
+
+  a {
+    color: #000 !important;
   }
 }
