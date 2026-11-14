@@ -1,86 +1,23 @@
-// ---------- Scroll progress bar ----------
-const progressBar = document.getElementById('progress-bar');
+// ---------- Project filter ----------
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.project-card');
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+  const f = btn.dataset.filter;
+  cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+}));
 
-function updateProgressBar() {
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-  progressBar.style.width = `${pct}%`;
+// ---------- Dark / light theme ----------
+const themeBtn = document.querySelector('.theme-toggle');
+function applyTheme(dark) {
+  document.documentElement.toggleAttribute('data-theme', dark);
+  if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
 }
-
-window.addEventListener('scroll', updateProgressBar);
-updateProgressBar();
-
-// ---------- Copy to clipboard ----------
-document.querySelectorAll('.copy-btn').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const text = btn.getAttribute('data-copy');
-    const originalLabel = btn.textContent.trim();
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.textContent = 'Copied!';
-      btn.classList.add('copied');
-    } catch {
-      btn.textContent = 'Copy failed';
-    }
-    setTimeout(() => {
-      btn.textContent = originalLabel;
-      btn.classList.remove('copied');
-    }, 2000);
-  });
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark');
+themeBtn.addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  applyTheme(dark);
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
 });
-
-// ---------- Mobile nav toggle ----------
-const toggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelector('.nav-links');
-
-toggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', isOpen);
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// ---------- Active link on scroll ----------
-const links = document.querySelectorAll('.nav-links a[href^="#"]');
-const sections = document.querySelectorAll('section[id]');
-
-function setActiveLink() {
-  let current = sections[0].id;
-  const scrollPos = window.scrollY + 120;
-
-  sections.forEach(section => {
-    if (section.offsetTop <= scrollPos) current = section.id;
-  });
-
-  links.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-  });
-}
-
-window.addEventListener('scroll', setActiveLink);
-setActiveLink();
-
-// ---------- Scroll-reveal for sections ----------
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealTargets = document.querySelectorAll('.section');
-revealTargets.forEach(el => el.classList.add('reveal'));
-
-if ('IntersectionObserver' in window && !prefersReducedMotion) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealTargets.forEach(el => observer.observe(el));
-} else {
-  revealTargets.forEach(el => el.classList.add('in-view'));
-}
